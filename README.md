@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25052115.svg)](https://doi.org/10.5281/zenodo.25052115)
 
-Versión 0.7.7 (experimental). Una sola ventana con cuatro pestañas: Inicio, 1 · Descarga, 2 · Índices por parcela y 3 · Series y anomalías. Interfaz en español e inglés. QGIS 3.28 o superior. Sin dependencias extra (solo GDAL, que ya trae QGIS).
+Versión 0.7.8 (experimental). Una sola ventana con cuatro pestañas: Inicio, 1 · Descarga, 2 · Índices por parcela y 3 · Series y anomalías. Interfaz en español e inglés. QGIS 3.28 o superior. Sin dependencias extra (solo GDAL, que ya trae QGIS).
 
 ## Instalar
 
-QGIS → Complementos → Administrar e instalar → Instalar a partir de ZIP → `citrisat_v0.7.7.zip`.
+QGIS → Complementos → Administrar e instalar → Instalar a partir de ZIP → `citrisat_v0.7.8.zip`.
 Aparece en el menú **Ráster → CitriSat** y en la barra de herramientas ráster (un solo botón).
 
 ## Dónde aparece en QGIS
@@ -261,7 +261,7 @@ Clima por parcela (ERA5 o NASA POWER) para etiquetar los "cae toda la zona", cal
 
 ## Cómo citar
 
-Ibarra-Marinas, D. (2026). *CitriSat: a QGIS plugin for citrus monitoring from space with Sentinel-2* (versión 0.7.7) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25052115
+Ibarra-Marinas, D. (2026). *CitriSat: a QGIS plugin for citrus monitoring from space with Sentinel-2* (versión 0.7.8) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25052115
 
 Ese DOI agrupa todas las versiones; cada versión tiene además el suyo propio en Zenodo.
 
