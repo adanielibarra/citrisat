@@ -22,6 +22,7 @@ from ..core.i18n import tr
 from ..core.indices import INDICES, DEFAULT_INDICES, VALID_SCL_DEFAULT
 from ..core import timeseries
 from .common import plots, centroids_and_points
+from ..core.compat import qenum
 
 ICON = os.path.join(os.path.dirname(os.path.dirname(__file__)), "icon.png")
 INDEX_NAMES = list(INDICES)
@@ -81,26 +82,26 @@ class DownloadAlgorithm(Base):
         from ..core.stac_client import COLLECTIONS
         self.coll_keys = list(COLLECTIONS)
         self.addParameter(QgsProcessingParameterFeatureSource(
-            "PARCELS", tr("dl.layer"), [QgsProcessing.TypeVectorPolygon]))
+            "PARCELS", tr("dl.layer"), [qenum(QgsProcessing, "SourceType", "TypeVectorPolygon")]))
         today = QDate.currentDate()
         self.addParameter(QgsProcessingParameterDateTime(
             "DATE_FROM", tr("pr.date_from"),
-            QgsProcessingParameterDateTime.Date,
+            qenum(QgsProcessingParameterDateTime, "Type", "Date"),
             QDateTime(today.addMonths(-3))))
         self.addParameter(QgsProcessingParameterDateTime(
             "DATE_TO", tr("pr.date_to"),
-            QgsProcessingParameterDateTime.Date, QDateTime(today)))
+            qenum(QgsProcessingParameterDateTime, "Type", "Date"), QDateTime(today)))
         self.addParameter(QgsProcessingParameterEnum(
             "SOURCE", tr("dl.source"),
             [tr(COLLECTIONS[k][0]) for k in self.coll_keys], defaultValue=0))
         self.addParameter(QgsProcessingParameterNumber(
-            "MAX_CLOUD", tr("dl.cloud"), QgsProcessingParameterNumber.Integer,
+            "MAX_CLOUD", tr("dl.cloud"), qenum(QgsProcessingParameterNumber, "Type", "Integer"),
             60, minValue=0, maxValue=100))
         self.addParameter(QgsProcessingParameterNumber(
-            "MIN_CLEAR", tr("dl.clear"), QgsProcessingParameterNumber.Integer,
+            "MIN_CLEAR", tr("dl.clear"), qenum(QgsProcessingParameterNumber, "Type", "Integer"),
             70, minValue=0, maxValue=100))
         self.addParameter(QgsProcessingParameterNumber(
-            "BUFFER", tr("dl.buffer"), QgsProcessingParameterNumber.Double,
+            "BUFFER", tr("dl.buffer"), qenum(QgsProcessingParameterNumber, "Type", "Double"),
             20, minValue=0, maxValue=1000))
         self.addParameter(QgsProcessingParameterString(
             "CDSE_KEY", tr("pr.cdse_key"), optional=True))
@@ -187,9 +188,9 @@ class IndicesAlgorithm(Base):
     def initAlgorithm(self, config=None):  # noqa: N802
         self.addParameter(QgsProcessingParameterFile(
             "FOLDER", tr("ix.folder"),
-            behavior=QgsProcessingParameterFile.Folder))
+            behavior=qenum(QgsProcessingParameterFile, "Behavior", "Folder")))
         self.addParameter(QgsProcessingParameterFeatureSource(
-            "PARCELS", tr("ix.layer"), [QgsProcessing.TypeVectorPolygon]))
+            "PARCELS", tr("ix.layer"), [qenum(QgsProcessing, "SourceType", "TypeVectorPolygon")]))
         self.addParameter(QgsProcessingParameterField(
             "ID_FIELD", tr("ix.field.rec"), parentLayerParameterName="PARCELS",
             optional=True))
@@ -199,13 +200,13 @@ class IndicesAlgorithm(Base):
                           if k in DEFAULT_INDICES]))
         self.addParameter(QgsProcessingParameterNumber(
             "INNER_BUFFER", tr("ix.buffer"),
-            QgsProcessingParameterNumber.Double, 10, minValue=0,
+            qenum(QgsProcessingParameterNumber, "Type", "Double"), 10, minValue=0,
             maxValue=200))
         self.addParameter(QgsProcessingParameterString(
             "VALID_SCL", tr("ix.scl"),
             ",".join(map(str, VALID_SCL_DEFAULT))))
         self.addParameter(QgsProcessingParameterNumber(
-            "MIN_PX", tr("ix.minpx"), QgsProcessingParameterNumber.Integer,
+            "MIN_PX", tr("ix.minpx"), qenum(QgsProcessingParameterNumber, "Type", "Integer"),
             10, minValue=1))
         self.addParameter(QgsProcessingParameterBoolean(
             "RASTERS", tr("ix.rasters"), True))
@@ -256,7 +257,7 @@ class SeriesAlgorithm(Base):
             "TABLE", tr("ts.table.req"), extension="csv"))
         self.addParameter(QgsProcessingParameterFeatureSource(
             "PARCELS", tr("pr.parcels_opt"),
-            [QgsProcessing.TypeVectorPolygon], optional=True))
+            [qenum(QgsProcessing, "SourceType", "TypeVectorPolygon")], optional=True))
         self.addParameter(QgsProcessingParameterField(
             "ID_FIELD", tr("ix.field.rec"), parentLayerParameterName="PARCELS",
             optional=True))
@@ -264,31 +265,31 @@ class SeriesAlgorithm(Base):
             "INDICES", tr("ix.indices.req"), INDEX_NAMES, allowMultiple=True,
             defaultValue=list(range(len(INDEX_NAMES)))))
         self.addParameter(N("HALF_WINDOW", tr("ts.hw") + tr("ts.days"),
-                            N.Double, D["half_window"], minValue=5,
+                            qenum(N, "Type", "Double"), D["half_window"], minValue=5,
                             maxValue=120))
-        self.addParameter(N("ORDER", tr("ts.order"), N.Integer, D["order"],
+        self.addParameter(N("ORDER", tr("ts.order"), qenum(N, "Type", "Integer"), D["order"],
                             minValue=1, maxValue=3))
         self.addParameter(QgsProcessingParameterBoolean(
             "OUTLIERS", tr("ts.outliers"), D["outliers"]))
         self.addParameter(N("CLIM_WINDOW", tr("ts.clim") + tr("ts.days"),
-                            N.Double, D["clim_window"], minValue=5,
+                            qenum(N, "Type", "Double"), D["clim_window"], minValue=5,
                             maxValue=60))
-        self.addParameter(N("MIN_YEARS", tr("ts.minyears"), N.Integer,
+        self.addParameter(N("MIN_YEARS", tr("ts.minyears"), qenum(N, "Type", "Integer"),
                             D["min_years"], minValue=1, maxValue=10))
-        self.addParameter(N("NB_RADIUS", tr("ts.radius") + " (m)", N.Double,
+        self.addParameter(N("NB_RADIUS", tr("ts.radius") + " (m)", qenum(N, "Type", "Double"),
                             D["nb_radius"], minValue=100, maxValue=50000))
-        self.addParameter(N("MIN_NB", tr("ts.minnb"), N.Integer,
+        self.addParameter(N("MIN_NB", tr("ts.minnb"), qenum(N, "Type", "Integer"),
                             D["min_neighbours"], minValue=1, maxValue=50))
-        self.addParameter(N("THRESHOLD", tr("ts.thr"), N.Double,
+        self.addParameter(N("THRESHOLD", tr("ts.thr"), qenum(N, "Type", "Double"),
                             D["threshold"], minValue=-5, maxValue=-0.5))
-        self.addParameter(N("CONSEC", tr("ts.consec"), N.Integer,
+        self.addParameter(N("CONSEC", tr("ts.consec"), qenum(N, "Type", "Integer"),
                             D["min_consecutive"], minValue=1, maxValue=10))
         self.addParameter(QgsProcessingParameterEnum(
             "MAP_INDEX", tr("ts.mapindex"), INDEX_NAMES,
             defaultValue=INDEX_NAMES.index("NDRE")))
         self.addParameter(QgsProcessingParameterFeatureSink(
             "ALERTS_LAYER", tr("pr.alerts_layer"),
-            QgsProcessing.TypeVectorPolygon, optional=True,
+            qenum(QgsProcessing, "SourceType", "TypeVectorPolygon"), optional=True,
             createByDefault=True))
         self.addOutput(QgsProcessingOutputFile("SERIES",
                                                "series_parcelas.csv"))
@@ -338,7 +339,7 @@ class SeriesAlgorithm(Base):
                 fields.append(QgsField(n, t))
             sink, dest = self.parameterAsSink(
                 parameters, "ALERTS_LAYER", context, fields,
-                QgsWkbTypes.MultiPolygon,
+                qenum(QgsWkbTypes, "Type", "MultiPolygon"),
                 QgsCoordinateReferenceSystem("EPSG:4326"))
             if sink is not None:
                 for pid, g in pl:
@@ -356,7 +357,7 @@ class SeriesAlgorithm(Base):
                         a["since"], num(a["z_clim_last"]),
                         num(a["z_nb_last"]), c.get("combo") or None,
                         tr("cb." + c["combo"]) if c.get("combo") else None])
-                    sink.addFeature(f, QgsFeatureSink.FastInsert)
+                    sink.addFeature(f, qenum(QgsFeatureSink, "Flag", "FastInsert"))
                 res["ALERTS_LAYER"] = dest
         return res
 
@@ -370,18 +371,18 @@ class SamplingAlgorithm(Base):
         self.addParameter(QgsProcessingParameterFile(
             "ALERTS", tr("pr.alerts_csv"), extension="csv"))
         self.addParameter(QgsProcessingParameterFeatureSource(
-            "PARCELS", tr("ix.layer"), [QgsProcessing.TypeVectorPolygon]))
+            "PARCELS", tr("ix.layer"), [qenum(QgsProcessing, "SourceType", "TypeVectorPolygon")]))
         self.addParameter(QgsProcessingParameterField(
             "ID_FIELD", tr("ix.field.rec"), parentLayerParameterName="PARCELS",
             optional=True))
-        self.addParameter(N("MAX_CASES", tr("smp.maxcases"), N.Integer, 10,
+        self.addParameter(N("MAX_CASES", tr("smp.maxcases"), qenum(N, "Type", "Integer"), 10,
                             minValue=1, maxValue=200))
-        self.addParameter(N("CONTROLS", tr("smp.controls"), N.Integer, 1,
+        self.addParameter(N("CONTROLS", tr("smp.controls"), qenum(N, "Type", "Integer"), 1,
                             minValue=0, maxValue=5))
-        self.addParameter(N("MAX_DIST", tr("smp.maxdist") + " (m)", N.Double,
+        self.addParameter(N("MAX_DIST", tr("smp.maxdist") + " (m)", qenum(N, "Type", "Double"),
                             5000, minValue=100, maxValue=50000))
         self.addParameter(QgsProcessingParameterFeatureSink(
-            "OUTPUT", tr("smp.layername"), QgsProcessing.TypeVectorPoint))
+            "OUTPUT", tr("smp.layername"), qenum(QgsProcessing, "SourceType", "TypeVectorPoint")))
         self.addParameter(QgsProcessingParameterFileDestination(
             "GPX", "GPX", "GPX (*.gpx)"))
 
@@ -407,14 +408,14 @@ class SamplingAlgorithm(Base):
         for n in sampling.FIELDS:
             fields.append(QgsField(n, QVariant.String))
         sink, dest = self.parameterAsSink(
-            parameters, "OUTPUT", context, fields, QgsWkbTypes.Point,
+            parameters, "OUTPUT", context, fields, qenum(QgsWkbTypes, "Type", "Point"),
             QgsCoordinateReferenceSystem("EPSG:4326"))
         for r in out:
             f = QgsFeature(fields)
             f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(r["lon"],
                                                              r["lat"])))
             f.setAttributes([str(r[n]) for n in sampling.FIELDS])
-            sink.addFeature(f, QgsFeatureSink.FastInsert)
+            sink.addFeature(f, qenum(QgsFeatureSink, "Flag", "FastInsert"))
         gpx = self.parameterAsFileOutput(parameters, "GPX", context)
         if gpx:
             sampling.write_gpx(out, gpx)
