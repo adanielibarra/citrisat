@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use CitriSat, please cite it as below."
+title: "CitriSat: a QGIS plugin for citrus monitoring from space with Sentinel-2"
+type: software
+authors:
+  - family-names: "Ibarra-Marinas"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0003-3683-4456"
+    affiliation: "Facultad de Ingeniería y Ciencias, Universidad Autónoma de Tamaulipas"
+version: "0.7.6"
+date-released: "2026-12-10"
+license: GPL-2.0-or-later
+repository-code: "https://github.com/adanielibarra/citrisat"
+abstract: >-
+  QGIS plugin to monitor citrus orchards plot by plot with Sentinel-2 L2A:
+  download clipped to the plots (Earth Search or Copernicus Data Space),
+  vegetation, chlorophyll (NDRE) and canopy water (NDMI) indices per plot,
+  time series with anomalies against each plot's own history and its
+  neighbours, a series viewer and field sampling points (GPX). Also
+  available as Processing algorithms. It flags anomalies; it does not
+  diagnose Huanglongbing (HLB). / Plugin de QGIS para el seguimiento de
+  cítricos parcela a parcela con Sentinel-2 L2A: descarga recortada,
+  índices por parcela, series temporales con anomalías y puntos de muestreo
+  en campo.
+keywords:
+  - QGIS
+  - QGIS plugin
+  - Sentinel-2
+  - citrus
+  - HLB
+  - remote sensing
+  - precision agriculture
+  - Tamaulipas
