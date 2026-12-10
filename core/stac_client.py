@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from .bands import BANDS, find_asset
 from .i18n import tr
+from .compat import qenum
 
 EARTH_SEARCH_URL = "https://earth-search.aws.element84.com/v1"
 CDSE_URL = "https://stac.dataspace.copernicus.eu/v1"
@@ -55,7 +56,7 @@ def qgis_post_json(url, payload, timeout=60):
     from qgis.PyQt.QtNetwork import QNetworkRequest
 
     req = QNetworkRequest(QUrl(url))
-    req.setHeader(QNetworkRequest.ContentTypeHeader, "application/json")
+    req.setHeader(QNetworkRequest.KnownHeaders.ContentTypeHeader, "application/json")
     req.setRawHeader(b"Accept", b"application/geo+json")
     blocking = QgsBlockingNetworkRequest()
     if payload is None:
@@ -63,7 +64,7 @@ def qgis_post_json(url, payload, timeout=60):
     else:
         err = blocking.post(
             req, QByteArray(json.dumps(payload).encode("utf-8")))
-    if err != QgsBlockingNetworkRequest.NoError:
+    if err != qenum(QgsBlockingNetworkRequest, "ErrorCode", "NoError"):
         raise StacError(tr("stac.net", blocking.errorMessage()))
     content = bytes(blocking.reply().content())
     try:

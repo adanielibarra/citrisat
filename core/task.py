@@ -5,6 +5,7 @@ from qgis.PyQt.QtCore import pyqtSignal
 
 from .downloader import (SceneSkipped, process_scene, append_manifest)
 from .i18n import tr
+from .compat import qenum
 
 TAG = "CitriSat"
 
@@ -18,7 +19,7 @@ class DownloadTask(QgsTask):
 
     def __init__(self, scenes, aoi_wkt_4326, out_dir, bands, min_clear,
                  buffer_m, resample_10m, gdal_opts=None):
-        super().__init__("CitriSat: descarga Sentinel-2", QgsTask.CanCancel)
+        super().__init__("CitriSat: descarga Sentinel-2", qenum(QgsTask, "Flag", "CanCancel"))
         self.scenes = scenes
         self.aoi = aoi_wkt_4326
         self.out_dir = out_dir
@@ -35,7 +36,7 @@ class DownloadTask(QgsTask):
     def _log(self, msg):
         if self.isCanceled():
             raise Cancelled()
-        QgsMessageLog.logMessage(msg, TAG, Qgis.Info)
+        QgsMessageLog.logMessage(msg, TAG, qenum(Qgis, "MessageLevel", "Info"))
         self.message.emit(msg)
 
     def run(self):
@@ -66,7 +67,7 @@ class DownloadTask(QgsTask):
                            "tile": sc.tile, "collection": sc.collection,
                            "status": "error", "reason": str(e)}
                     QgsMessageLog.logMessage(tr("core.error", sc.id, e),
-                                             TAG, Qgis.Warning)
+                                             TAG, qenum(Qgis, "MessageLevel", "Warning"))
                     self.message.emit(tr("core.error", sc.label, e))
                 self.records.append(rec)
             self.setProgress(100)
@@ -90,7 +91,7 @@ class IndicesTask(QgsTask):
     message = pyqtSignal(str)
 
     def __init__(self, folder, parcels, **kwargs):
-        super().__init__("CitriSat: índices por parcela", QgsTask.CanCancel)
+        super().__init__("CitriSat: índices por parcela", qenum(QgsTask, "Flag", "CanCancel"))
         self.folder = folder
         self.parcels = parcels
         self.kwargs = kwargs
@@ -100,7 +101,7 @@ class IndicesTask(QgsTask):
     def _log(self, msg):
         if self.isCanceled():
             raise Cancelled()
-        QgsMessageLog.logMessage(msg, TAG, Qgis.Info)
+        QgsMessageLog.logMessage(msg, TAG, qenum(Qgis, "MessageLevel", "Info"))
         self.message.emit(msg)
 
     def run(self):
@@ -121,7 +122,7 @@ class SeriesTask(QgsTask):
     message = pyqtSignal(str)
 
     def __init__(self, table, centroids, indices, **params):
-        super().__init__("CitriSat: series y anomalías", QgsTask.CanCancel)
+        super().__init__("CitriSat: series y anomalías", qenum(QgsTask, "Flag", "CanCancel"))
         self.table = table
         self.centroids = centroids
         self.indices = indices
@@ -132,7 +133,7 @@ class SeriesTask(QgsTask):
     def _log(self, msg):
         if self.isCanceled():
             raise Cancelled()
-        QgsMessageLog.logMessage(msg, TAG, Qgis.Info)
+        QgsMessageLog.logMessage(msg, TAG, qenum(Qgis, "MessageLevel", "Info"))
         self.message.emit(msg)
 
     def run(self):
@@ -153,7 +154,7 @@ class ConnectionTask(QgsTask):
     message = pyqtSignal(str)
 
     def __init__(self, collection_key, bbox, date_from, date_to, opts):
-        super().__init__("CitriSat: prueba de conexión", QgsTask.CanCancel)
+        super().__init__("CitriSat: prueba de conexión", qenum(QgsTask, "Flag", "CanCancel"))
         self.args = (collection_key, bbox, date_from, date_to)
         self.opts = opts
         self.result = []

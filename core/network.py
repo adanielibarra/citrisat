@@ -46,9 +46,9 @@ def qgis_proxy(test_url="https://earth-search.aws.element84.com/v1"):
         return "", ""
     nam = QgsNetworkAccessManager.instance()
     px = nam.fallbackProxy()
-    kinds = {QNetworkProxy.HttpProxy: "http",
-             QNetworkProxy.HttpCachingProxy: "http",
-             QNetworkProxy.Socks5Proxy: "socks5h"}
+    kinds = {QNetworkProxy.ProxyType.HttpProxy: "http",
+             QNetworkProxy.ProxyType.HttpCachingProxy: "http",
+             QNetworkProxy.ProxyType.Socks5Proxy: "socks5h"}
     if px.type() not in kinds or not px.hostName():
         sys_px = QNetworkProxyFactory.systemProxyForQuery(
             QNetworkProxyQuery(QUrl(test_url)))
