@@ -24,9 +24,15 @@ caller), so that the point always falls inside the polygon.
 import csv
 import math
 import os
-from xml.sax.saxutils import escape
+from html import escape as _html_escape
 
 from .i18n import tr
+
+
+def escape(text):
+    """Escape text for the GPX (XML) file we write."""
+    return _html_escape(str(text), quote=True)
+
 
 PRIORITY_COMBO = [
     ("chl_only", "decline_local"),

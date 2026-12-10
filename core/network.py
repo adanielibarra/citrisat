@@ -61,14 +61,15 @@ def qgis_proxy(test_url="https://earth-search.aws.element84.com/v1"):
     return url, userpwd
 
 
-def cdse_keys(access="", secret=""):
+def cdse_keys(access=None, secret=None):
     """Keys typed in the dialog, else the environment variables."""
-    access = access or os.environ.get(ENV_KEYS[0], "")
-    secret = secret or os.environ.get(ENV_KEYS[1], "")
+    access = access or os.environ.get(ENV_KEYS[0]) or ""
+    secret = secret or os.environ.get(ENV_KEYS[1]) or ""
     return access.strip(), secret.strip()
 
 
-def gdal_options(source="earth-search", access="", secret="", proxy=None):
+def gdal_options(source="earth-search", access=None, secret=None,
+                 proxy=None):
     """Options for the GDAL reads of one download.
 
     proxy: (url, userpwd) or None to read it from QGIS. A GDAL_HTTP_PROXY

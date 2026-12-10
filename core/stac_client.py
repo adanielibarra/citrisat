@@ -35,12 +35,15 @@ class StacError(Exception):
 
 def urllib_post_json(url, payload, timeout=60):
     """POST payload as JSON, or GET if payload is None."""
+    if not str(url).lower().startswith(("https://", "http://")):
+        raise StacError("Only http(s) STAC URLs are allowed: %s" % url)
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url, data=data, method="GET" if payload is None else "POST",
         headers={"Content-Type": "application/json",
                  "Accept": "application/geo+json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    # the scheme is checked above (http/https only)
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310
         return json.loads(r.read().decode("utf-8"))
 
 
