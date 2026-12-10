@@ -7,8 +7,9 @@ authors:
     given-names: "Daniel"
     orcid: "https://orcid.org/0000-0003-3683-4456"
     affiliation: "Facultad de Ingeniería y Ciencias, Universidad Autónoma de Tamaulipas"
-version: "0.7.6"
+version: "0.7.7"
 date-released: "2026-12-10"
+doi: "10.5281/zenodo.25052115"
 license: GPL-2.0-or-later
 repository-code: "https://github.com/adanielibarra/citrisat"
 abstract: >-
