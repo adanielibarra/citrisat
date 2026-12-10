@@ -1,11 +1,10 @@
 """CitriSat provider for the Processing toolbox."""
 
-import os
 
 from qgis.core import QgsProcessingProvider
 from qgis.PyQt.QtGui import QIcon
 
-from .algorithms import ALGORITHMS, ICON
+from .algorithms import ALGORITHMS
 
 
 class CitriSatProvider(QgsProcessingProvider):
