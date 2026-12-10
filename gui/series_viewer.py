@@ -5,7 +5,6 @@ Red crosses: outliers left out. Line: smoothed series. Shaded bands:
 dates with an alert, coloured like the alerts layer.
 """
 
-import math
 import os
 from datetime import date
 

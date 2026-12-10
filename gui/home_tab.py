@@ -341,7 +341,6 @@ class HomeTab(QWidget, Translatable):
         lay.addWidget(self.text, 1)
         self._retranslate_extra()
 
-
     def _show_fruit(self, *_):
         cur = fruit.current()
         pm = QPixmap(fruit.image(cur))
@@ -353,13 +352,16 @@ class HomeTab(QWidget, Translatable):
         key = "fruit.to_lemon" if nxt == "limon" else "fruit.to_orange"
         self.btn_fruit.setText(i18n.tr(key))
         self.btn_fruit.setToolTip(i18n.tr(key + ".tip"))
+
     def _lang_changed(self):
         code = self.cb_lang.currentData()
         i18n.set_lang(code)
         try:
             i18n.save_lang(code)
-        except Exception:
-            pass
+        except Exception as e:  # the choice still applies to this session
+            from qgis.core import QgsMessageLog, Qgis
+            QgsMessageLog.logMessage("Language not saved: %s" % e,
+                                     "CitriSat", Qgis.Warning)
         self.languageChanged.emit(code)
 
     def _retranslate_extra(self):

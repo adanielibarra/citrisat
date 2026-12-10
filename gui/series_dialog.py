@@ -1,6 +1,5 @@
 """Tab 3: time series per parcel and anomalies (modules 4+5)."""
 
-import math
 import os
 
 from qgis.core import (
