@@ -16,7 +16,7 @@ STAR = ' <span style="color:#c0392b;"><b>*</b></span>'
 def req_label(dlg, key, *args):
     """QLabel 'text *' (the asterisk in red), retranslatable."""
     lab = QLabel()
-    lab.setTextFormat(Qt.RichText)
+    lab.setTextFormat(Qt.TextFormat.RichText)
     dlg._t(lambda t: lab.setText(html.escape(t) + STAR), key, *args)
     return lab
 
@@ -31,8 +31,8 @@ def hint(dlg, key):
 
 def legend(dlg):
     lab = QLabel()
-    lab.setTextFormat(Qt.RichText)
-    lab.setAlignment(Qt.AlignRight)
+    lab.setTextFormat(Qt.TextFormat.RichText)
+    lab.setAlignment(Qt.AlignmentFlag.AlignRight)
     dlg._t(lambda t: lab.setText(STAR.strip() + " " + html.escape(t)),
            "ui.required")
     return lab
@@ -56,8 +56,8 @@ class Sections(QTabWidget):
             v.addWidget(hint(self.dlg, hint_key))
         sc = QScrollArea()
         sc.setWidgetResizable(True)
-        sc.setFrameShape(QFrame.NoFrame)
-        sc.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        sc.setFrameShape(QFrame.Shape.NoFrame)
+        sc.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         sc.setWidget(inner)
         self.addTab(sc, "")
         self.keys.append((title_key, required))

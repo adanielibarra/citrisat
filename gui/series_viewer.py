@@ -35,7 +35,7 @@ class SeriesPlot(QWidget):
         super().__init__(parent)
         self.panels = []   # [(index, rows, alert_row)]
         self.setMinimumSize(560, 260)
-        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
     def set_data(self, panels):
         self.panels = panels
@@ -44,14 +44,14 @@ class SeriesPlot(QWidget):
     # -------------------------------------------------- drawing
     def paintEvent(self, _e):  # noqa: N802
         p = QPainter(self)
-        p.setRenderHint(QPainter.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
         pal = self.palette()
         bg = pal.color(self.backgroundRole())
         fg = pal.color(self.foregroundRole())
         p.fillRect(self.rect(), bg)
         if not self.panels:
             p.setPen(fg)
-            p.drawText(self.rect(), Qt.AlignCenter, tr("tv.empty"))
+            p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, tr("tv.empty"))
             p.end()
             return
         dates = [r["date"] for _, rows, _ in self.panels for r in rows]
@@ -95,26 +95,26 @@ class SeriesPlot(QWidget):
             grid = QColor(fg)
             grid.setAlpha(50)
             p.setPen(QPen(grid, 1))
-            p.setBrush(Qt.NoBrush)
+            p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRect(box)
             p.setFont(small)
             for t in range(5):
                 v = lo + (hi - lo) * t / 4.0
                 y = yof(v)
-                p.setPen(QPen(grid, 1, Qt.DotLine))
+                p.setPen(QPen(grid, 1, Qt.PenStyle.DotLine))
                 p.drawLine(QPointF(box.left(), y), QPointF(box.right(), y))
                 p.setPen(fg)
                 p.drawText(QRectF(0, y - 8, left - 6, 16),
-                           Qt.AlignRight | Qt.AlignVCenter, "%.3f" % v)
+                           Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, "%.3f" % v)
             # year lines
             for yr in range(d0.year + 1, d1.year + 1):
                 x = xof(date(yr, 1, 1))
-                p.setPen(QPen(grid, 1, Qt.DashLine))
+                p.setPen(QPen(grid, 1, Qt.PenStyle.DashLine))
                 p.drawLine(QPointF(x, box.top()), QPointF(x, box.bottom()))
             # observations
             dot = QColor(fg)
             dot.setAlpha(110)
-            p.setPen(Qt.NoPen)
+            p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QBrush(dot))
             for r in rows:
                 if r["value"] is None or r["outlier"]:
@@ -153,7 +153,7 @@ class SeriesPlot(QWidget):
                 if al.get("combo") not in (None, "", "ok") and ix == "NDRE":
                     title += "  ·  " + tr("cb." + al["combo"])
             p.drawText(QRectF(left, y0, w, 16),
-                       Qt.AlignLeft | Qt.AlignVCenter, title)
+                       Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, title)
         # x axis labels (years)
         p.setFont(small)
         p.setPen(fg)
@@ -164,7 +164,7 @@ class SeriesPlot(QWidget):
             if b < a:
                 continue
             xm = (xof(a) + xof(b)) / 2
-            p.drawText(QRectF(xm - 30, yb, 60, 16), Qt.AlignCenter, str(yr))
+            p.drawText(QRectF(xm - 30, yb, 60, 16), Qt.AlignmentFlag.AlignCenter, str(yr))
         p.end()
 
 
@@ -174,7 +174,7 @@ class SeriesViewer(QDialog, Translatable):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowFlags(self.windowFlags() | Qt.Window)
+        self.setWindowFlags(self.windowFlags() | Qt.WindowType.Window)
         self._t(self.setWindowTitle, "tv.title")
         self.resize(900, 620)
         self.data = {}

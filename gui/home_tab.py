@@ -11,6 +11,7 @@ from qgis.PyQt.QtWidgets import (
 
 from ..core import fruit, i18n
 from .translatable import Translatable
+from ..core.compat import qenum
 
 PLUGIN_DIR = os.path.dirname(os.path.dirname(__file__))
 LOGO_HEIGHT = 64
@@ -288,7 +289,7 @@ class HomeTab(QWidget, Translatable):
             pm = QPixmap(os.path.join(PLUGIN_DIR, "logos", name))
             if not pm.isNull():
                 lab.setPixmap(pm.scaledToHeight(LOGO_HEIGHT,
-                                                Qt.SmoothTransformation))
+                                                Qt.TransformationMode.SmoothTransformation))
             else:
                 lab.setText(name.split(".")[0].upper())
             self.logo_labels.append(lab)
@@ -303,7 +304,7 @@ class HomeTab(QWidget, Translatable):
         self.btn_fruit = QToolButton(strip)
         self.btn_fruit.setObjectName("citrisat_fruit")
         self.btn_fruit.setIconSize(QSize(40, 40))
-        self.btn_fruit.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
+        self.btn_fruit.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         self.btn_fruit.setAutoRaise(True)
         self.btn_fruit.clicked.connect(lambda *_: fruit.toggle())
         hl.addWidget(self.btn_fruit)
@@ -346,7 +347,7 @@ class HomeTab(QWidget, Translatable):
         pm = QPixmap(fruit.image(cur))
         if not pm.isNull():
             self.art.setPixmap(pm.scaledToHeight(int(LOGO_HEIGHT * 1.3),
-                                                 Qt.SmoothTransformation))
+                                                 Qt.TransformationMode.SmoothTransformation))
         nxt = fruit.other(cur)
         self.btn_fruit.setIcon(QIcon(fruit.image(nxt)))
         key = "fruit.to_lemon" if nxt == "limon" else "fruit.to_orange"
@@ -361,7 +362,7 @@ class HomeTab(QWidget, Translatable):
         except Exception as e:  # the choice still applies to this session
             from qgis.core import QgsMessageLog, Qgis
             QgsMessageLog.logMessage("Language not saved: %s" % e,
-                                     "CitriSat", Qgis.Warning)
+                                     "CitriSat", qenum(Qgis, "MessageLevel", "Warning"))
         self.languageChanged.emit(code)
 
     def _retranslate_extra(self):

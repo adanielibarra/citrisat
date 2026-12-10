@@ -28,7 +28,7 @@ class CitriSatDialog(QDialog):
         self.series = SeriesDialog(iface, self.indices, self)
         self.credits = CreditsTab(self)
         for w in (self.download, self.indices, self.series):
-            w.setWindowFlags(Qt.Widget)  # embed the dialogs as plain widgets
+            w.setWindowFlags(Qt.WindowType.Widget)  # embed the dialogs as plain widgets
         for w in (self.home, self.download, self.indices, self.series,
                   self.credits):
             self.tabs.addTab(w, "")

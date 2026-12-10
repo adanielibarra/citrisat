@@ -37,12 +37,12 @@ def _pixmap(name, height):
     pm = QPixmap(os.path.join(PLUGIN_DIR, *name.split("/")))
     if pm.isNull():
         return pm
-    return pm.scaledToHeight(height, Qt.SmoothTransformation)
+    return pm.scaledToHeight(height, Qt.TransformationMode.SmoothTransformation)
 
 
 def _pic(name, height):
     lab = QLabel()
-    lab.setAlignment(Qt.AlignCenter)
+    lab.setAlignment(Qt.AlignmentFlag.AlignCenter)
     lab.setPixmap(_pixmap(name, height))
     lab.setStyleSheet("background: transparent;")
     return lab
@@ -55,7 +55,7 @@ class CreditsTab(QWidget, Translatable):
         outer.setContentsMargins(0, 0, 0, 0)
         sc = QScrollArea()
         sc.setWidgetResizable(True)
-        sc.setFrameShape(QFrame.NoFrame)
+        sc.setFrameShape(QFrame.Shape.NoFrame)
         sc.setStyleSheet("QScrollArea, #creditsPage { background: #0b1020; }")
         page = QWidget()
         page.setObjectName("creditsPage")
@@ -71,7 +71,7 @@ class CreditsTab(QWidget, Translatable):
         self.top = self._text()
         v.addWidget(self.top)
         self.poster = QLabel()
-        self.poster.setAlignment(Qt.AlignCenter)
+        self.poster.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.poster.setStyleSheet("background: transparent;")
         v.addWidget(self.poster)
         fruit.on_change(self._fruit_changed)
@@ -86,11 +86,11 @@ class CreditsTab(QWidget, Translatable):
     @staticmethod
     def _text():
         lab = QLabel()
-        lab.setTextFormat(Qt.RichText)
-        lab.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
+        lab.setTextFormat(Qt.TextFormat.RichText)
+        lab.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
         lab.setWordWrap(True)
         lab.setOpenExternalLinks(True)
-        lab.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        lab.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
         lab.setStyleSheet("background: transparent;")
         return lab
 
@@ -103,7 +103,7 @@ class CreditsTab(QWidget, Translatable):
         pm = QPixmap(fruit.image(cur))
         if not pm.isNull():
             self.poster.setPixmap(pm.scaledToHeight(220,
-                                                    Qt.SmoothTransformation))
+                                                    Qt.TransformationMode.SmoothTransformation))
         self.top.setText(
             '<style>%s</style><p class="small">%s</p>'
             % (CSS, e(tr("cr.present"))))

@@ -18,6 +18,7 @@ from ..core.task import IndicesTask
 from ..core.i18n import tr
 from .translatable import Translatable
 from .ui import Sections, go_to, legend, req_label
+from ..core.compat import qenum
 
 SETTINGS = "CitriSat/"
 
@@ -44,7 +45,7 @@ class IndicesDialog(QDialog, Translatable):
         g = QGroupBox()
         f = QFormLayout(g)
         self.cb_layer = QgsMapLayerComboBox()
-        self.cb_layer.setFilters(QgsMapLayerProxyModel.PolygonLayer)
+        self.cb_layer.setFilters(qenum(QgsMapLayerProxyModel, "Filter", "PolygonLayer"))
         self.cb_field = QgsFieldComboBox()
         self.cb_field.setAllowEmptyFieldName(True)
         self.cb_layer.layerChanged.connect(self.cb_field.setLayer)
@@ -66,7 +67,7 @@ class IndicesDialog(QDialog, Translatable):
         g2 = QGroupBox()
         f2 = QFormLayout(g2)
         self.fw_in = QgsFileWidget()
-        self.fw_in.setStorageMode(QgsFileWidget.GetDirectory)
+        self.fw_in.setStorageMode(qenum(QgsFileWidget, "StorageMode", "GetDirectory"))
         self._t(self.fw_in.setToolTip, "ix.folder.tip")
         self.sp_buf = QDoubleSpinBox()
         self.sp_buf.setRange(0, 200)

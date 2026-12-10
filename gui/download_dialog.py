@@ -21,6 +21,7 @@ from ..core.task import ConnectionTask, DownloadTask
 from ..core.i18n import tr
 from .translatable import Translatable
 from .ui import Sections, go_to, legend, req_label
+from ..core.compat import qenum
 
 SETTINGS = "CitriSat/"
 
@@ -52,7 +53,7 @@ class DownloadDialog(QDialog, Translatable):
         self._t(g_aoi.setTitle, "dl.aoi")
         f = QFormLayout(g_aoi)
         self.cb_layer = QgsMapLayerComboBox()
-        self.cb_layer.setFilters(QgsMapLayerProxyModel.PolygonLayer)
+        self.cb_layer.setFilters(qenum(QgsMapLayerProxyModel, "Filter", "PolygonLayer"))
         self.chk_selected = QCheckBox()
         self._t(self.chk_selected.setText, "dl.selected")
         self.sp_buffer = QDoubleSpinBox()
@@ -71,7 +72,7 @@ class DownloadDialog(QDialog, Translatable):
         self.cb_coll = QComboBox()
         # long source names must not widen the whole page
         self.cb_coll.setSizeAdjustPolicy(
-            QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.cb_coll.setMinimumContentsLength(24)
         for k, (label, _, _) in stac_client.COLLECTIONS.items():
             self.cb_coll.addItem(tr(label), k)
@@ -103,7 +104,7 @@ class DownloadDialog(QDialog, Translatable):
         hk.setContentsMargins(0, 0, 0, 0)
         self.le_key = QLineEdit()
         self.le_secret = QLineEdit()
-        self.le_secret.setEchoMode(QLineEdit.Password)
+        self.le_secret.setEchoMode(QLineEdit.EchoMode.Password)
         self._t(self.le_key.setPlaceholderText, "dl.cdse.key")
         self._t(self.le_secret.setPlaceholderText, "dl.cdse.secret")
         self.lbl_keys = QLabel()
@@ -139,7 +140,7 @@ class DownloadDialog(QDialog, Translatable):
         self.table = QTableWidget(0, 7)
         self._set_headers()
         self.table.horizontalHeader().setSectionResizeMode(
-            6, QHeaderView.Stretch)
+            6, QHeaderView.ResizeMode.Stretch)
         self.table.verticalHeader().setVisible(False)
         v.addWidget(self.table, 1)
         sel = QHBoxLayout()
@@ -184,7 +185,7 @@ class DownloadDialog(QDialog, Translatable):
         self._t(self.chk_add.setText, "dl.addmap")
         self.chk_add.setChecked(True)
         self.fw_out = QgsFileWidget()
-        self.fw_out.setStorageMode(QgsFileWidget.GetDirectory)
+        self.fw_out.setStorageMode(qenum(QgsFileWidget, "StorageMode", "GetDirectory"))
         self.chk_then_indices = QCheckBox()
         self._t(self.chk_then_indices.setText, "dl.then")
         self.chk_then_indices.setChecked(True)
@@ -317,7 +318,7 @@ class DownloadDialog(QDialog, Translatable):
         if not geoms:
             raise ValueError(tr("err.nogeom"))
         g = QgsGeometry.unaryUnion(geoms)
-        if g.type() != QgsWkbTypes.PolygonGeometry:
+        if g.type() != qenum(QgsWkbTypes, "GeometryType", "PolygonGeometry"):
             raise ValueError(tr("err.notpoly"))
         xf = QgsCoordinateTransform(
             layer.crs(), QgsCoordinateReferenceSystem("EPSG:4326"),
@@ -339,7 +340,7 @@ class DownloadDialog(QDialog, Translatable):
             return
         self._wkt = wkt
         bbox = (bb.xMinimum(), bb.yMinimum(), bb.xMaximum(), bb.yMaximum())
-        QApplication.setOverrideCursor(Qt.WaitCursor)
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
             self.scenes = stac_client.search(
                 bbox, self.d_from.date().toString("yyyy-MM-dd"),
@@ -367,9 +368,9 @@ class DownloadDialog(QDialog, Translatable):
         self.table.setRowCount(len(self.scenes))
         for r, sc in enumerate(self.scenes):
             chk = QTableWidgetItem()
-            chk.setFlags(Qt.ItemIsUserCheckable | Qt.ItemIsEnabled)
+            chk.setFlags(Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEnabled)
             dup = getattr(self, "duplicates", {}).get(sc.id)
-            chk.setCheckState(Qt.Unchecked if dup else Qt.Checked)
+            chk.setCheckState(Qt.CheckState.Unchecked if dup else Qt.CheckState.Checked)
             self.table.setItem(r, 0, chk)
             warn = []
             if dup:
@@ -383,7 +384,7 @@ class DownloadDialog(QDialog, Translatable):
                     "%.1f" % sc.cloud_tile, sc.baseline, "; ".join(warn)]
             for c, v in enumerate(vals, start=1):
                 it = QTableWidgetItem(v)
-                it.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+                it.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
                 self.table.setItem(r, c, it)
         self.table.resizeColumnsToContents()
         tiles = sorted({s.tile for s in self.scenes})
@@ -393,11 +394,11 @@ class DownloadDialog(QDialog, Translatable):
     def _check_all(self, state):
         for r in range(self.table.rowCount()):
             self.table.item(r, 0).setCheckState(
-                Qt.Checked if state else Qt.Unchecked)
+                Qt.CheckState.Checked if state else Qt.CheckState.Unchecked)
 
     def _checked_scenes(self):
         return [self.scenes[r] for r in range(self.table.rowCount())
-                if self.table.item(r, 0).checkState() == Qt.Checked]
+                if self.table.item(r, 0).checkState() == Qt.CheckState.Checked]
 
     # ---------- download ----------
     def download(self):
