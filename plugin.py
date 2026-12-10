@@ -3,6 +3,7 @@ import os
 from qgis.core import QgsApplication
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
+from .core.compat import qenum
 
 ICON = os.path.join(os.path.dirname(__file__), "icon.png")
 MENU = "&CitriSat"
@@ -28,7 +29,7 @@ class CitriSatPlugin:
             self.provider = None
             from qgis.core import QgsMessageLog, Qgis
             QgsMessageLog.logMessage("Processing: %s" % e, "CitriSat",
-                                     Qgis.Warning)
+                                     qenum(Qgis, "MessageLevel", "Warning"))
 
     def initGui(self):  # noqa: N802
         self.initProcessing()
